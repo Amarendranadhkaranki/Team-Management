@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="header-row">
+    <h1>{{ project.name }}</h1>
+    {% if membership.role == "admin" %}
+        <a class="button-link" href="{% url 'task_create' project.id %}">Create Task</a>
+    {% endif %}
+</div>
+<p>{{ project.description }}</p>
+
+<section class="card">
+    <h2>Tasks</h2>
+    {% if tasks %}
+        <table>
+            <thead>
+                <tr>
+                    <th>Title</th>
+                    <th>Assignee</th>
+                    <th>Status</th>
+                    <th>Priority</th>
+                    <th>Due</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for task in tasks %}
+                    <tr>
+                        <td>{{ task.title }}</td>
+                        <td>{{ task.assigned_to.first_name|default:task.assigned_to.email }}</td>
+                        <td>{{ task.get_status_display }}</td>
+                        <td>{{ task.get_priority_display }}</td>
+                        <td>{{ task.due_date }}</td>
+                        <td><a href="{% url 'task_update_status' task.id %}">Update</a></td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No tasks yet.</p>
+    {% endif %}
+</section>
+
+<section class="card">
+    <h2>Members</h2>
+    <ul>
+        {% for item in members %}
+            <li>
+                {{ item.user.first_name|default:item.user.email }} ({{ item.get_role_display }})
+                {% if membership.role == "admin" and item.user.id != request.user.id %}
+                    <a href="{% url 'remove_member' project.id item.user.id %}">Remove</a>
+                {% endif %}
+            </li>
+        {% endfor %}
+    </ul>
+
+    {% if membership.role == "admin" %}
+    <h3>Add Member</h3>
+    <form method="post" action="{% url 'manage_members' project.id %}">
+        {% csrf_token %}
+        {{ add_member_form.as_p }}
+        <button type="submit">Add/Update Member</button>
+    </form>
+    {% endif %}
+</section>
+{% endblock %}

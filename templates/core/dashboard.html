@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Dashboard</h1>
+<div class="stats-grid">
+    <div class="card"><h3>Total Tasks</h3><p>{{ total_tasks }}</p></div>
+    <div class="card"><h3>To Do</h3><p>{{ todo_count }}</p></div>
+    <div class="card"><h3>In Progress</h3><p>{{ in_progress_count }}</p></div>
+    <div class="card"><h3>Done</h3><p>{{ done_count }}</p></div>
+    <div class="card"><h3>Overdue</h3><p>{{ overdue_count }}</p></div>
+</div>
+
+<section class="card">
+    <h2>Tasks per User</h2>
+    {% if tasks_per_user %}
+        <ul>
+            {% for item in tasks_per_user %}
+                <li>{{ item.assigned_to__first_name|default:item.assigned_to__email }} - {{ item.total }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>No tasks available.</p>
+    {% endif %}
+</section>
+
+<section class="card">
+    <h2>My Tasks</h2>
+    {% if my_tasks %}
+        <ul>
+            {% for task in my_tasks %}
+                <li>{{ task.title }} ({{ task.get_status_display }}) - due {{ task.due_date }}</li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>You have no assigned tasks.</p>
+    {% endif %}
+</section>
+{% endblock %}
