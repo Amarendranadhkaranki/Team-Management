@@ -9,7 +9,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # SECURITY SETTINGS
 SECRET_KEY = os.environ.get("SECRET_KEY", "dev-secret-key-change-me")
 
-DEBUG = os.environ.get("DEBUG", "False").lower() == "false"
+DEBUG = os.environ.get("DEBUG", "False").lower() == "true"
 
 # FIXED: Proper ALLOWED_HOSTS
 # Railway env vars sometimes include spaces after commas; Django requires exact host matches.
