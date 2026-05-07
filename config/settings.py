@@ -12,10 +12,12 @@ SECRET_KEY = os.environ.get("SECRET_KEY", "dev-secret-key-change-me")
 DEBUG = os.environ.get("DEBUG", "True").lower() == "true"
 
 # FIXED: Proper ALLOWED_HOSTS
-ALLOWED_HOSTS = os.environ.get(
+# Railway env vars sometimes include spaces after commas; Django requires exact host matches.
+raw_allowed_hosts = os.environ.get(
     "ALLOWED_HOSTS",
-    "web-production-cb798.up.railway.app,localhost,127.0.0.1"
-).split(",")
+    "web-production-cb798.up.railway.app,localhost,127.0.0.1",
+)
+ALLOWED_HOSTS = [h.strip() for h in raw_allowed_hosts.split(",") if h.strip()]
 
 
 # APPLICATIONS
