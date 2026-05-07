@@ -9,7 +9,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # SECURITY SETTINGS
 SECRET_KEY = os.environ.get("SECRET_KEY", "dev-secret-key-change-me")
 
-DEBUG = os.environ.get("DEBUG", "False").lower() == "true"
+DEBUG = False
 
 # FIXED: Proper ALLOWED_HOSTS
 # Railway env vars sometimes include spaces after commas; Django requires exact host matches.
@@ -17,7 +17,7 @@ raw_allowed_hosts = os.environ.get(
     "ALLOWED_HOSTS",
     "web-production-cb798.up.railway.app,localhost,127.0.0.1",
 )
-ALLOWED_HOSTS = [h.strip() for h in raw_allowed_hosts.split(",") if h.strip()]
+ALLOWED_HOSTS = ['*']
 
 
 # APPLICATIONS
@@ -113,7 +113,8 @@ LOGOUT_REDIRECT_URL = "login"
 
 # ✅🔥 CRITICAL FIX: CSRF TRUSTED ORIGINS
 CSRF_TRUSTED_ORIGINS = [
-    "https://web-production-cb798.up.railway.app"
+    "https://team-management-production-04c2.up.railway.app",
+    "https://web-production-cb798.up.railway.app",
 ]
 
 # Optional: allow env-based origins also
@@ -137,3 +138,10 @@ if not DEBUG:
 
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+
+USE_X_FORWARDED_HOST = True
+
+CSRF_COOKIE_SECURE = True
+SESSION_COOKIE_SECURE = True
